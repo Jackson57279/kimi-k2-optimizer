@@ -1,0 +1,2 @@
+[console_scripts]
+kimi-optimize = src.cli:main
