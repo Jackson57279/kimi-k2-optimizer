@@ -7,6 +7,8 @@ from typing import Any, Callable, Dict, List, Optional
 
 import numpy as np
 
+from src.utils.completion import completion_to_openai_shape
+
 logger = logging.getLogger(__name__)
 
 
@@ -61,12 +63,11 @@ class LongConversationTest:
                 full_prompt = prompt
             
             start = time.perf_counter()
-            result = generate_fn(full_prompt, self.tokens_per_turn)
+            result = completion_to_openai_shape(generate_fn(full_prompt, self.tokens_per_turn))
             elapsed = time.perf_counter() - start
             
             turn_times.append(elapsed)
             
-            # Extract response
             response = result.get("choices", [{}])[0].get("text", "")
             token_count = result.get("usage", {}).get("completion_tokens", 0)
             token_counts.append(token_count)

@@ -6,6 +6,8 @@ from typing import Any, Callable, Dict, List, Optional, Tuple
 
 import numpy as np
 
+from src.utils.completion import completion_to_openai_shape
+
 logger = logging.getLogger(__name__)
 
 
@@ -222,7 +224,7 @@ class Benchmark:
         logger.info("Starting benchmark suite")
         
         def generate_fn(prompt: str, max_tokens: int) -> Tuple[str, Dict]:
-            result = self.engine.generate(prompt, max_tokens)
+            result = completion_to_openai_shape(self.engine.generate(prompt, max_tokens))
             text = result.get("choices", [{}])[0].get("text", "")
             metadata = {
                 "tokens_generated": result.get("usage", {}).get("completion_tokens", 0),

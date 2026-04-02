@@ -8,7 +8,7 @@ Run **Kimi K2.5 (1.1T parameters)** on a single **RTX 3090** at **15+ TPS** with
 - **Aggressive RAM Optimization**: LRU expert caching, memory-mapped loading
 - **Speculative Decoding**: EAGLE-3 for 2-3x speedup
 - **Full Test Suite**: Benchmarks, memory tracking, quality tests, stress tests
-- **Optimized for Vast.ai**: Ready-to-use Jupyter notebooks
+- **Optimized for Vast.ai**: Single Jupyter workflow notebook with toggles
 
 ## Quick Start
 
@@ -29,47 +29,25 @@ uv run ipython kernel install --user --name=kimi-k2
 
 ## Usage
 
-### 1. Environment Setup (Notebook 00)
+### Workflow notebook
+
+One notebook covers setup, optional Hugging Face download, GGUF notes, **llama.cpp** / **SGLang** / **vLLM** benchmarks (each gated by flags), comparison charts, and stress tests.
+
 ```bash
-jupyter notebook notebooks/00_setup.ipynb
+jupyter notebook notebooks/kimi_k2_workflow.ipynb
 ```
 
-### 2. Download Model (Notebook 01)
-Downloads and quantizes Kimi K2.5:
-- GGUF format with imatrix calibration
-- IQ4_XS or Q4_K_M quantization
+Edit the **toggles** in the first code cell (`RUN_DOWNLOAD`, `RUN_LLamacpp`, `RUN_SGLANG`, `RUN_VLLM`, `RUN_COMPARISON`, `RUN_STRESS`). Benchmark sections write JSON under `RESULTS_DIR` (default `/workspace/results` or set `KIMI_RESULTS`). Models default to `KIMI_MODELS` / `/workspace/models`; GGUF path via `KIMI_GGUF` or the `GGUF_PATH` cell.
 
-### 3. Run Benchmarks (Notebooks 02-04)
-```bash
-# llama.cpp
-jupyter notebook notebooks/02_llamacpp.ipynb
-
-# SGLang with EAGLE-3
-jupyter notebook notebooks/03_sglang.ipynb
-
-# vLLM
-jupyter notebook notebooks/04_vllm.ipynb
-```
-
-### 4. Compare Results (Notebook 05)
-Side-by-side comparison of all frameworks.
-
-### 5. Stress Testing (Notebook 06)
-Long conversation and expert cache thrashing tests.
+Sections: Environment → Config → Download → GGUF (llama.cpp) → Helpers → Benchmarks → Comparison → Stress → Cleanup.
 
 ## Project Structure
 
 ```
 kimi-k2-optimizer/
 ├── pyproject.toml           # uv dependencies
-├── notebooks/               # Jupyter notebooks for vast.ai
-│   ├── 00_setup.ipynb
-│   ├── 01_download_model.ipynb
-│   ├── 02_llamacpp.ipynb
-│   ├── 03_sglang.ipynb
-│   ├── 04_vllm.ipynb
-│   ├── 05_comparison.ipynb
-│   └── 06_stress_test.ipynb
+├── notebooks/               # Jupyter workflow for Vast.ai / local GPU
+│   └── kimi_k2_workflow.ipynb
 ├── src/                     # Source code
 │   ├── frameworks/          # llama.cpp, SGLang, vLLM wrappers
 │   ├── optimization/        # RAM manager, quantizer, mmap loader
